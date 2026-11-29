@@ -6,7 +6,12 @@ use crate::MemTable;
 use crate::entry::{Entry, Seq, ValueKind};
 use crate::error::{LsmError, Result};
 use std::fs::File;
-use std::path::Path;
+use std::path::{Path, PathBuf};
+
+pub struct SSTableMeta {
+    pub id: u64,
+    pub path: PathBuf,
+}
 
 pub fn write_record<W: Write>(writer: &mut W, key: &[u8], entry: &Entry) -> Result<()> {
     let key_len: u32 =

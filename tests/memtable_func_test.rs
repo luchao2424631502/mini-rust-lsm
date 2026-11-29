@@ -1,4 +1,4 @@
-use minilsm::{Entry, MemTable, ValueKind};
+use minilsm::{Entry, MemTable};
 
 #[test]
 fn test_memtable_put_get() {
